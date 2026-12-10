@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PhotoBoothTzy — photobooth modern berbasis web. Ambil foto seru langsung dari browser, pilih filter dan frame, lalu unduh strip fotomu.">
+  <title>PhotoBoothTzy — Photobooth Modern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Dekorasi latar belakang -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <span class="sparkle s3">✦</span>
+    <span class="sparkle s4">✧</span>
+  </div>
+
+  <div class="app" id="app">
+    <!-- ==================== LOBBY ==================== -->
+    <section id="page-lobby" class="page page-active" aria-labelledby="lobby-title">
+      <header class="lobby-header">
+        <p class="eyebrow">📸 Photobooth di browser kamu</p>
+        <h1 id="lobby-title" class="brand-title">
+          <span class="brand-icon" aria-hidden="true">✨</span>
+          PhotoBooth<span class="brand-accent">Tzy</span>
+        </h1>
+        <p class="tagline">Abadikan momen seru, langsung jadi strip foto kece!</p>
+      </header>
+
+      <div class="lobby-card glass-card">
+        <div class="setting-group">
+          <h2 class="setting-label">
+            <span class="label-step">1</span>
+            Jumlah foto
+          </h2>
+          <p class="setting-hint">Pilih berapa foto dalam satu strip</p>
+          <div class="option-row" id="count-options" role="radiogroup" aria-label="Jumlah foto">
+            <button type="button" class="pill-option" data-count="2" role="radio" aria-checked="false">
+              <span class="pill-number">2</span>
+              <span class="pill-text">Foto</span>
+            </button>
+            <button type="button" class="pill-option is-selected" data-count="3" role="radio" aria-checked="true">
+              <span class="pill-number">3</span>
+              <span class="pill-text">Foto</span>
+            </button>
+            <button type="button" class="pill-option" data-count="4" role="radio" aria-checked="false">
+              <span class="pill-number">4</span>
+              <span class="pill-text">Foto</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-group">
+          <h2 class="setting-label">
+            <span class="label-step">2</span>
+            Pilih frame
+          </h2>
+          <p class="setting-hint">Gaya bingkai untuk strip fotomu</p>
+          <div class="frame-grid" id="frame-options" role="radiogroup" aria-label="Template frame">
+            <button type="button" class="frame-card is-selected" data-frame="minimalis" role="radio" aria-checked="true">
+              <div class="frame-preview fp-minimalis" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Minimalis Putih</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="pastel" role="radio" aria-checked="false">
+              <div class="frame-preview fp-pastel" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Pastel</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="retro" role="radio" aria-checked="false">
+              <div class="frame-preview fp-retro" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Retro Film</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="elegan" role="radio" aria-checked="false">
+              <div class="frame-preview fp-elegan" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Hitam Elegan</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary btn-start" id="btn-start">
+          <span class="btn-icon" aria-hidden="true">📷</span>
+          Mulai Foto
+        </button>
+        <p class="privacy-note">
+          <span aria-hidden="true">🔒</span>
+          Foto diproses di perangkatmu. Tidak ada yang di-upload ke server.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO ==================== -->
+    <section id="page-studio" class="page" aria-labelledby="studio-title" hidden>
+      <div class="studio-topbar">
+        <button type="button" class="btn-ghost" id="btn-back-lobby" aria-label="Kembali ke halaman awal">
+          <span aria-hidden="true">←</span> Kembali
+        </button>
+        <div class="studio-title-wrap">
+          <p class="eyebrow small">Studio</p>
+          <h2 id="studio-title" class="section-title">Siap, pose! 😄</h2>
+        </div>
+        <div class="progress-badge" id="progress-badge" aria-live="polite">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="progress-text">Foto 1 dari 3</span>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <div class="camera-column">
+          <div class="camera-card glass-card">
+            <div class="camera-viewport" id="camera-viewport">
+              <video id="video" autoplay playsinline muted></video>
+              <!-- Overlay hitung mundur -->
+              <div class="countdown-overlay" id="countdown-overlay" aria-hidden="true">
+                <span id="countdown-number">3</span>
+              </div>
+              <!-- Efek flash -->
+              <div class="flash-overlay" id="flash-overlay" aria-hidden="true"></div>
+              <!-- Pesan error kamera -->
+              <div class="camera-error" id="camera-error" hidden>
+                <div class="camera-error-inner">
+                  <div class="error-icon" aria-hidden="true">📷</div>
+                  <h3 id="camera-error-title">Kamera tidak bisa diakses</h3>
+                  <p id="camera-error-message">Izinkan akses kamera di browser kamu, lalu coba lagi.</p>
+                  <ul class="error-tips">
+                    <li>Pastikan izin kamera <strong>diizinkan</strong> untuk situs ini.</li>
+                    <li>Tutup aplikasi lain yang sedang memakai kamera.</li>
+                    <li>Gunakan koneksi <strong>HTTPS</strong> atau <strong>localhost</strong>.</li>
+                  </ul>
+                  <button type="button" class="btn-secondary" id="btn-retry-camera">
+                    Coba lagi
+                  </button>
+                </div>
+              </div>
+              <!-- Badge filter aktif -->
+              <div class="live-badge" id="live-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>LIVE</span>
+              </div>
+            </div>
+
+            <div class="camera-controls">
+              <div class="controls-hint" id="controls-hint">Pilih filter, lalu tekan tombol kamera</div>
+              <button type="button" class="btn-shutter" id="btn-capture" aria-label="Ambil foto">
+                <span class="btn-shutter-inner"></span>
+              </button>
+              <p class="shutter-label">Ambil foto</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-column">
+          <div class="glass-card side-card">
+            <h3 class="side-title">
+              <span aria-hidden="true">🎨</span> Filter
+            </h3>
+            <p class="side-hint">Pilih gaya foto sebelum memotret</p>
+            <div class="filter-list" id="filter-options" role="radiogroup" aria-label="Filter foto">
+              <button type="button" class="filter-chip is-selected" data-filter="normal" role="radio" aria-checked="true">
+                <span class="filter-swatch sw-normal" aria-hidden="true"></span>
+                <span class="filter-name">Normal</span>
+              </button>
+              <button type="button" class="filter-chip" data-filter="vintage" role="radio" aria-checked="false">
+                <span class="filter-swatch sw-vintage" aria-hidden="true"></span>
+                <span class="filter-name">Vintage</span>
+              </button>
+              <button type="button" class="filter-chip" data-filter="bw" role="radio" aria-checked="false">
+                <span class="filter-swatch sw-bw" aria-hidden="true"></span>
+                <span class="filter-name">Hitam-Putih</span>
+              </button>
+              <button type="button" class="filter-chip" data-filter="sepia" role="radio" aria-checked="false">
+                <span class="filter-swatch sw-sepia" aria-hidden="true"></span>
+                <span class="filter-name">Sepia</span>
+              </button>
+              <button type="button" class="filter-chip" data-filter="beauty" role="radio" aria-checked="false">
+                <span class="filter-swatch sw-beauty" aria-hidden="true"></span>
+                <span class="filter-name">Bright/Soft</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card side-card">
+            <h3 class="side-title">
+              <span aria-hidden="true">🖼️</span> Hasil jepretan
+            </h3>
+            <p class="side-hint">Foto yang sudah diambil akan muncul di sini</p>
+            <div class="thumb-strip" id="thumb-strip">
+              <!-- Slot thumbnail diisi via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HASIL ==================== -->
+    <section id="page-result" class="page" aria-labelledby="result-title" hidden>
+      <div class="result-header">
+        <p class="eyebrow">Yeay, selesai! 🎉</p>
+        <h2 id="result-title" class="section-title big">Strip fotomu siap!</h2>
+        <p class="tagline small-tagline">Unduh dan bagikan momen serumu.</p>
+      </div>
+
+      <div class="result-layout">
+        <div class="result-preview glass-card">
+          <div class="strip-frame-wrap">
+            <img id="strip-preview" class="strip-preview" alt="Preview strip foto PhotoBoothTzy" src="">
+          </div>
+        </div>
+
+        <div class="result-actions glass-card">
+          <h3 class="side-title">Simpan & bagikan</h3>
+          <p class="side-hint">Strip foto kamu sudah jadi. Mau disimpan?</p>
+
+          <button type="button" class="btn-primary btn-full" id="btn-download">
+            <span class="btn-icon" aria-hidden="true">⬇️</span>
+            Unduh PNG
+          </button>
+          <button type="button" class="btn-secondary btn-full" id="btn-retake">
+            <span class="btn-icon" aria-hidden="true">🔄</span>
+            Foto Ulang
+          </button>
+          <button type="button" class="btn-ghost btn-full btn-new-session" id="btn-new-session">
+            <span class="btn-icon" aria-hidden="true">🏠</span>
+            Sesi Baru
+          </button>
+
+          <div class="result-meta" id="result-meta">
+            <p><span class="meta-label">Jumlah foto:</span> <span id="meta-count">-</span></p>
+            <p><span class="meta-label">Frame:</span> <span id="meta-frame">-</span></p>
+            <p><span class="meta-label">Filter:</span> <span id="meta-filter">-</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 2026 PhotoBoothTzy — Hak cipta dilindungi undang-undang.</p>
+    </footer>
+  </div>
+
+  <!-- Kanvas kerja (tersembunyi) -->
+  <canvas id="work-canvas" class="hidden-canvas" aria-hidden="true"></canvas>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

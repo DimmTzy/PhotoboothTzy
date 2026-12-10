@@ -49,6 +49,11 @@
     pastel: 'Pastel',
     retro: 'Retro Film',
     elegan: 'Hitam Elegan',
+    neon: 'Neon Glow',
+    sakura: 'Sakura',
+    ocean: 'Ocean',
+    sunset: 'Sunset',
+    doodle: 'Doodle Fun',
   };
 
   const FILTER_NAMES = {
@@ -581,6 +586,41 @@
         showFilmHoles: false,
         footerLine: '#8E7445',
       },
+      neon: {
+        name: 'Neon Glow',
+        bg: '#0B0B18', bg2: '#151530', panel: '#0B0B18',
+        photoBorder: '#22D3EE', photoRadius: 12, outerRadius: 18,
+        text: '#A5F3FC', subtext: '#F0ABFC', accent: '#E879F9',
+        shadow: 'rgba(34,211,238,0.45)', showFilmHoles: false, footerLine: '#334155',
+      },
+      sakura: {
+        name: 'Sakura',
+        bg: '#FFE4EC', bg2: '#FFD1DC', panel: '#FFE4EC',
+        photoBorder: '#FFFFFF', photoRadius: 16, outerRadius: 22,
+        text: '#9D3B5C', subtext: '#C06A86', accent: '#F472A0',
+        shadow: 'rgba(214,110,150,0.22)', showFilmHoles: false, footerLine: 'rgba(255,255,255,0.85)',
+      },
+      ocean: {
+        name: 'Ocean',
+        bg: '#0284C7', bg2: '#2563EB', panel: '#0284C7',
+        photoBorder: '#E0F2FE', photoRadius: 14, outerRadius: 20,
+        text: '#FFFFFF', subtext: '#BAE6FD', accent: '#7DD3FC',
+        shadow: 'rgba(2,80,140,0.35)', showFilmHoles: false, footerLine: 'rgba(186,230,253,0.6)',
+      },
+      sunset: {
+        name: 'Sunset',
+        bg: '#FB923C', bg2: '#EC4899', panel: '#FB923C',
+        photoBorder: '#FFF7ED', photoRadius: 14, outerRadius: 20,
+        text: '#FFFFFF', subtext: '#FFE4E6', accent: '#FDE68A',
+        shadow: 'rgba(190,80,60,0.32)', showFilmHoles: false, footerLine: 'rgba(255,231,200,0.65)',
+      },
+      doodle: {
+        name: 'Doodle Fun',
+        bg: '#FFFEF5', bg2: '#FFFEF5', panel: '#FFFEF5',
+        photoBorder: '#F59E0B', photoRadius: 16, outerRadius: 18,
+        text: '#92400E', subtext: '#B45309', accent: '#F59E0B',
+        shadow: 'rgba(180,120,20,0.18)', showFilmHoles: false, footerLine: '#FDE68A',
+      },
     };
     return configs[key] || configs.minimalis;
   }
@@ -656,6 +696,52 @@
       ctx.lineWidth = 2;
       roundRect(ctx, 22, 22, stripW - 44, stripH - 44, 14);
       ctx.stroke();
+      ctx.restore();
+    } else if (['neon', 'sakura', 'ocean', 'sunset'].includes(frameKey)) {
+      const grad = ctx.createLinearGradient(0, 0, frameKey === 'neon' ? stripW : 0, stripH);
+      grad.addColorStop(0, cfg.bg);
+      grad.addColorStop(1, cfg.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, stripW, stripH);
+      if (frameKey === 'neon') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(232,121,249,0.5)';
+        ctx.lineWidth = 3;
+        roundRect(ctx, 18, 18, stripW - 36, stripH - 36, 18);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(34,211,238,0.35)';
+        ctx.lineWidth = 10;
+        roundRect(ctx, 18, 18, stripW - 36, stripH - 36, 18);
+        ctx.stroke();
+        ctx.restore();
+      } else if (frameKey === 'sakura') {
+        ctx.save();
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = '#FFFFFF';
+        [[70,120],[800,240],[120,stripH-260],[760,stripH-140],[420,70]].forEach(([x,y]) => {
+          ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      } else if (frameKey === 'ocean') {
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = '#FFFFFF';
+        for (let x = 0; x < stripW; x += 46) {
+          ctx.beginPath(); ctx.arc(x, stripH - 34, 26, Math.PI, 0); ctx.fill();
+        }
+        ctx.restore();
+      }
+    } else if (frameKey === 'doodle') {
+      ctx.fillStyle = '#FFFEF5';
+      ctx.fillRect(0, 0, stripW, stripH);
+      ctx.save();
+      const colors = ['#F59E0B', '#EC4899', '#22C55E', '#3B82F6', '#A855F7'];
+      for (let i = 0; i < 70; i++) {
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.globalAlpha = 0.5;
+        const x = Math.random() * stripW, y = Math.random() * stripH;
+        ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.restore();
     } else {
       // minimalis
@@ -810,6 +896,33 @@
       ctx.fillStyle = '#C9A86A';
       drawDiamond(ctx, stripW / 2 - 210, footerTop + footerH / 2 + 8, 5);
       drawDiamond(ctx, stripW / 2 + 210, footerTop + footerH / 2 + 8, 5);
+    } else if (frameKey === 'neon') {
+      ctx.fillStyle = '#22D3EE';
+      drawStar(ctx, stripW / 2 - 180, footerTop + footerH / 2 + 4, 5, 11, 5); ctx.fill();
+      ctx.fillStyle = '#E879F9';
+      drawStar(ctx, stripW / 2 + 180, footerTop + footerH / 2 + 4, 5, 11, 5); ctx.fill();
+    } else if (frameKey === 'sakura') {
+      ctx.fillStyle = '#F472A0';
+      drawStar(ctx, stripW / 2 - 180, footerTop + footerH / 2 + 4, 5, 11, 5); ctx.fill();
+      ctx.fillStyle = '#F9A8C0';
+      drawStar(ctx, stripW / 2 + 180, footerTop + footerH / 2 + 4, 5, 11, 5); ctx.fill();
+    } else if (frameKey === 'ocean') {
+      ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(stripW / 2 - 200, footerTop + footerH / 2 + 8);
+      ctx.lineTo(stripW / 2 - 150, footerTop + footerH / 2 + 8);
+      ctx.moveTo(stripW / 2 + 150, footerTop + footerH / 2 + 8);
+      ctx.lineTo(stripW / 2 + 200, footerTop + footerH / 2 + 8);
+      ctx.stroke();
+    } else if (frameKey === 'sunset') {
+      ctx.fillStyle = '#FDE68A';
+      ctx.beginPath(); ctx.arc(stripW / 2 - 185, footerTop + footerH / 2 + 6, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(stripW / 2 + 185, footerTop + footerH / 2 + 6, 9, 0, Math.PI * 2); ctx.fill();
+    } else if (frameKey === 'doodle') {
+      ctx.fillStyle = '#EC4899';
+      drawStar(ctx, stripW / 2 - 180, footerTop + footerH / 2 + 4, 5, 11, 5); ctx.fill();
+      ctx.fillStyle = '#22C55E';
+      drawStar(ctx, stripW / 2 + 180, footerTop + footerH / 2 + 4, 5, 11, 5); ctx.fill();
     } else {
       // minimalis: titik kecil
       ctx.fillStyle = '#CFCFD6';

@@ -20,6 +20,8 @@
     <span class="sparkle s2">✧</span>
     <span class="sparkle s3">✦</span>
     <span class="sparkle s4">✧</span>
+    <span class="sparkle s5">✦</span>
+    <span class="sparkle s6">✧</span>
   </div>
 
   <div class="app" id="app">
@@ -32,6 +34,11 @@
           PhotoBooth<span class="brand-accent">Tzy</span>
         </h1>
         <p class="tagline">Abadikan momen seru, langsung jadi strip foto kece!</p>
+        <div class="feature-badges" aria-hidden="true">
+          <span class="feature-badge">🖼️ 9 Frame Kece</span>
+          <span class="feature-badge">🎨 5 Filter</span>
+          <span class="feature-badge">⬇️ Unduh PNG</span>
+        </div>
       </header>
 
       <div class="lobby-card glass-card">
@@ -64,7 +71,7 @@
             <span class="label-step">2</span>
             Pilih frame
           </h2>
-          <p class="setting-hint">Gaya bingkai untuk strip fotomu</p>
+          <p class="setting-hint">9 gaya bingkai untuk strip fotomu — geser, pilih yang paling cocok!</p>
           <div class="frame-grid" id="frame-options" role="radiogroup" aria-label="Template frame">
             <button type="button" class="frame-card is-selected" data-frame="minimalis" role="radio" aria-checked="true">
               <div class="frame-preview fp-minimalis" aria-hidden="true">
@@ -89,6 +96,36 @@
                 <span></span><span></span><span></span>
               </div>
               <span class="frame-name">Hitam Elegan</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="neon" role="radio" aria-checked="false">
+              <div class="frame-preview fp-neon" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Neon Glow</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="sakura" role="radio" aria-checked="false">
+              <div class="frame-preview fp-sakura" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Sakura</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="ocean" role="radio" aria-checked="false">
+              <div class="frame-preview fp-ocean" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Ocean</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="sunset" role="radio" aria-checked="false">
+              <div class="frame-preview fp-sunset" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Sunset</span>
+            </button>
+            <button type="button" class="frame-card" data-frame="doodle" role="radio" aria-checked="false">
+              <div class="frame-preview fp-doodle" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-name">Doodle Fun</span>
             </button>
           </div>
         </div>

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,28 +17,28 @@
     <span class="blob blob-1"></span>
     <span class="blob blob-2"></span>
     <span class="blob blob-3"></span>
-    <span class="sparkle s1">✦</span>
-    <span class="sparkle s2">✧</span>
-    <span class="sparkle s3">✦</span>
-    <span class="sparkle s4">✧</span>
-    <span class="sparkle s5">✦</span>
-    <span class="sparkle s6">✧</span>
+    <span class="sparkle s1"><i class="bi bi-stars" aria-hidden="true"></i></span>
+    <span class="sparkle s2"><i class="bi bi-star-fill" aria-hidden="true"></i></span>
+    <span class="sparkle s3"><i class="bi bi-stars" aria-hidden="true"></i></span>
+    <span class="sparkle s4"><i class="bi bi-star-fill" aria-hidden="true"></i></span>
+    <span class="sparkle s5"><i class="bi bi-stars" aria-hidden="true"></i></span>
+    <span class="sparkle s6"><i class="bi bi-star-fill" aria-hidden="true"></i></span>
   </div>
 
   <div class="app" id="app">
     <!-- ==================== LOBBY ==================== -->
     <section id="page-lobby" class="page page-active" aria-labelledby="lobby-title">
       <header class="lobby-header">
-        <p class="eyebrow">📸 Photobooth di browser kamu</p>
+        <p class="eyebrow"><i class="bi bi-camera-fill" aria-hidden="true"></i> Photobooth di browser kamu</p>
         <h1 id="lobby-title" class="brand-title">
-          <span class="brand-icon" aria-hidden="true">✨</span>
+          <span class="brand-icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
           PhotoBooth<span class="brand-accent">Tzy</span>
         </h1>
         <p class="tagline">Abadikan momen seru, langsung jadi strip foto kece!</p>
         <div class="feature-badges" aria-hidden="true">
-          <span class="feature-badge">🖼️ 9 Frame Kece</span>
-          <span class="feature-badge">🎨 5 Filter</span>
-          <span class="feature-badge">⬇️ Unduh PNG</span>
+          <span class="feature-badge"><i class="bi bi-images" aria-hidden="true"></i> 9 Frame Kece</span>
+          <span class="feature-badge"><i class="bi bi-palette-fill" aria-hidden="true"></i> 5 Filter</span>
+          <span class="feature-badge"><i class="bi bi-download" aria-hidden="true"></i> Unduh PNG</span>
         </div>
       </header>
 
@@ -131,11 +132,11 @@
         </div>
 
         <button type="button" class="btn-primary btn-start" id="btn-start">
-          <span class="btn-icon" aria-hidden="true">📷</span>
+          <span class="btn-icon" aria-hidden="true"><i class="bi bi-camera-fill"></i></span>
           Mulai Foto
         </button>
         <p class="privacy-note">
-          <span aria-hidden="true">🔒</span>
+          <span aria-hidden="true"><i class="bi bi-lock-fill"></i></span>
           Foto diproses di perangkatmu. Tidak ada yang di-upload ke server.
         </p>
       </div>
@@ -145,11 +146,11 @@
     <section id="page-studio" class="page" aria-labelledby="studio-title" hidden>
       <div class="studio-topbar">
         <button type="button" class="btn-ghost" id="btn-back-lobby" aria-label="Kembali ke halaman awal">
-          <span aria-hidden="true">←</span> Kembali
+          <span aria-hidden="true"><i class="bi bi-arrow-left"></i></span> Kembali
         </button>
         <div class="studio-title-wrap">
           <p class="eyebrow small">Studio</p>
-          <h2 id="studio-title" class="section-title">Siap, pose! 😄</h2>
+          <h2 id="studio-title" class="section-title">Siap, pose! <i class="bi bi-emoji-smile" aria-hidden="true"></i></h2>
         </div>
         <div class="progress-badge" id="progress-badge" aria-live="polite">
           <span class="progress-dot" aria-hidden="true"></span>
@@ -171,7 +172,7 @@
               <!-- Pesan error kamera -->
               <div class="camera-error" id="camera-error" hidden>
                 <div class="camera-error-inner">
-                  <div class="error-icon" aria-hidden="true">📷</div>
+                  <div class="error-icon" aria-hidden="true"><i class="bi bi-camera-video-off-fill"></i></div>
                   <h3 id="camera-error-title">Kamera tidak bisa diakses</h3>
                   <p id="camera-error-message">Izinkan akses kamera di browser kamu, lalu coba lagi.</p>
                   <ul class="error-tips">
@@ -204,7 +205,7 @@
         <div class="side-column">
           <div class="glass-card side-card">
             <h3 class="side-title">
-              <span aria-hidden="true">🎨</span> Filter
+              <span aria-hidden="true"><i class="bi bi-palette"></i></span> Filter
             </h3>
             <p class="side-hint">Pilih gaya foto sebelum memotret</p>
             <div class="filter-list" id="filter-options" role="radiogroup" aria-label="Filter foto">
@@ -233,7 +234,7 @@
 
           <div class="glass-card side-card">
             <h3 class="side-title">
-              <span aria-hidden="true">🖼️</span> Hasil jepretan
+              <span aria-hidden="true"><i class="bi bi-images"></i></span> Hasil jepretan
             </h3>
             <p class="side-hint">Foto yang sudah diambil akan muncul di sini</p>
             <div class="thumb-strip" id="thumb-strip">
@@ -247,7 +248,7 @@
     <!-- ==================== HASIL ==================== -->
     <section id="page-result" class="page" aria-labelledby="result-title" hidden>
       <div class="result-header">
-        <p class="eyebrow">Yeay, selesai! 🎉</p>
+        <p class="eyebrow"><i class="bi bi-balloon-fill" aria-hidden="true"></i> Yeay, selesai!</p>
         <h2 id="result-title" class="section-title big">Strip fotomu siap!</h2>
         <p class="tagline small-tagline">Unduh dan bagikan momen serumu.</p>
       </div>
@@ -264,15 +265,15 @@
           <p class="side-hint">Strip foto kamu sudah jadi. Mau disimpan?</p>
 
           <button type="button" class="btn-primary btn-full" id="btn-download">
-            <span class="btn-icon" aria-hidden="true">⬇️</span>
+            <span class="btn-icon" aria-hidden="true"><i class="bi bi-download"></i></span>
             Unduh PNG
           </button>
           <button type="button" class="btn-secondary btn-full" id="btn-retake">
-            <span class="btn-icon" aria-hidden="true">🔄</span>
+            <span class="btn-icon" aria-hidden="true"><i class="bi bi-arrow-repeat"></i></span>
             Foto Ulang
           </button>
           <button type="button" class="btn-ghost btn-full btn-new-session" id="btn-new-session">
-            <span class="btn-icon" aria-hidden="true">🏠</span>
+            <span class="btn-icon" aria-hidden="true"><i class="bi bi-house-fill"></i></span>
             Sesi Baru
           </button>
 

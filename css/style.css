@@ -238,6 +238,31 @@ ul {
   font-size: clamp(2rem, 5vw, 3.2rem);
 }
 
+/* ============ Bootstrap Icons ============ */
+.bi {
+  display: inline-block;
+  vertical-align: -0.12em;
+  line-height: 1;
+}
+
+.btn-icon .bi,
+.feature-badge .bi,
+.eyebrow .bi {
+  font-size: 1em;
+}
+
+.error-icon .bi {
+  font-size: 2.4rem;
+  color: #b088f9;
+}
+
+.brand-icon .bi {
+  background: linear-gradient(120deg, #ff6fae 0%, #a274f7 50%, #6fb9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* ============ LOBBY ============ */
 #page-lobby {
   justify-content: center;
